@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    name: Offline checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+      - name: Install the dependencies
+        run: uv sync
+      - name: Offline suite
+        run: uv run pytest
+      - name: Lint the tests
+        run: uv run ruff check tests/
+      - name: Parse the launcher
+        run: bash -n vibe-sandbox.sh

@@ -1,0 +1,25 @@
+# Modele de <nom>.vibe : a placer a cote du depot (~/code/nom.vibe pour ~/code/nom), hors du montage.
+# Format cle=valeur, une cle par ligne. Une cle inconnue est refusee.
+
+# Depots montes en lecture-ecriture, a leur chemin absolu, separes par des espaces. Obligatoire des que
+# ce fichier existe, et il doit lister le depot principal.
+# Exemple : rw-repo=~/code/nom ~/code/autre
+#rw-repo=~/code/nom
+
+# Depots montes en lecture seule, a leur chemin absolu, separes par des espaces. Facultatif.
+# Exemple : ro-repo=~/code/bibliotheque ~/code/docs
+#ro-repo=~/code/bibliotheque
+
+# Harnais (skills, AGENTS.md), monte en lecture seule sur /opt/harness. Facultatif : vide par defaut, la
+# sandbox prend alors les skills et l'AGENTS.md de ~/.vibe.
+# Exemple : harness=~/code/mon-harnais
+#harness=~/code/mon-harnais
+
+# ~/.vibe de l'hote : skills, AGENTS.md, config.toml, agents/ et prompts/ en viennent. Defaut : ~/.vibe
+# Exemple : vibe_home=~/.vibe
+#vibe_home=~/.vibe
+
+# Agent par defaut dans la sandbox. Facultatif : auto-approve par defaut, personne ne peut approuver
+# dans la sandbox. Valeurs : auto-approve, smart-approve, ask, accept-edits, ou un agent custom.
+# Exemple : default_agent=auto-approve
+#default_agent=auto-approve
